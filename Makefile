@@ -1,4 +1,4 @@
-.PHONY: all format lint test tests test_watch integration_tests docker_tests help extended_tests
+.PHONY: all format lint test tests test_watch integration_tests docker_tests help extended_tests dev
 
 # Default target executed when no arguments are given to make.
 all: help
@@ -53,6 +53,13 @@ spell_fix:
 	codespell --toml pyproject.toml -w
 
 ######################
+# DEVELOPMENT SERVER
+######################
+
+dev:
+	uv run langgraph dev
+
+######################
 # HELP
 ######################
 
@@ -64,4 +71,5 @@ help:
 	@echo 'tests                        - run unit tests'
 	@echo 'test TEST_FILE=<test_file>   - run all tests in file'
 	@echo 'test_watch                   - run unit tests in watch mode'
+	@echo 'dev                          - start LangGraph development server'
 
